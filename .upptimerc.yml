@@ -1,5 +1,5 @@
 # Outside uptime check for Noduma: the coordinator, the homepage, the Noduma
-# app and the chat page (danielitogomez/Noduma, SPEC-047, SPEC-048, SPEC-080,
+# app, the chats page and the docs (danielitogomez/Noduma, SPEC-047, SPEC-048, SPEC-080,
 # SPEC-081). Served at status.noduma.dev. Runs on GitHub, not in the Civo
 # cluster, so it still reports when the whole cluster is gone. Down and up
 # messages go to the maintainers' Telegram group "NodumaOps" (secrets
@@ -37,9 +37,10 @@ sites:
     maxRetries: 1
     connectTimeout: 10
     requestTimeout: 15
-  # The chat page that takes an API key (Noduma SPEC-080).
+  # The chats page (Noduma SPEC-230). The name keeps this check's history; the
+  # chat page that took an API key is gone, and chat.noduma.dev leads here.
   - name: Noduma chat page
-    url: https://chat.noduma.dev/healthz
+    url: https://noduma.dev/chats
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
@@ -50,6 +51,16 @@ sites:
   # the coordinator's API (Noduma SPEC-079, SPEC-081).
   - name: Noduma app
     url: https://app.noduma.dev/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+    maxRetries: 1
+    connectTimeout: 10
+    requestTimeout: 15
+
+  # The documentation (Noduma SPEC-113, SPEC-238 R4).
+  - name: Noduma docs
+    url: https://docs.noduma.dev/
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
@@ -69,7 +80,9 @@ status-website:
       href: https://noduma.dev
     - title: Noduma app
       href: https://app.noduma.dev
-    - title: Chat with an API key
-      href: https://chat.noduma.dev
+    - title: Chat
+      href: https://noduma.dev/chats
+    - title: Docs
+      href: https://docs.noduma.dev
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
